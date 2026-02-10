@@ -1,31 +1,88 @@
-# shadcn/ui monorepo template
+# Talaan PH Monorepo
 
-This template is for creating a monorepo with shadcn/ui.
+Monorepo for the Talaan PH platform, built with `pnpm` workspaces and Turborepo.
 
-## Usage
+## Tech Stack
+
+- `pnpm` workspaces
+- `turbo` for task orchestration
+- `apps/web`: Next.js 16 + React 19
+- `apps/api`: NestJS 11
+- `packages/ui`: shared UI components
+- `packages/eslint-config`: shared ESLint config
+- `packages/typescript-config`: shared TypeScript config
+
+## Workspace Structure
+
+```txt
+.
+├── apps/
+│   ├── api/    # NestJS backend
+│   └── web/    # Next.js frontend
+└── packages/
+    ├── ui/
+    ├── eslint-config/
+    └── typescript-config/
+```
+
+## Prerequisites
+
+- Node.js `>=20`
+- `pnpm` `10.4.1` (or compatible with the lockfile)
+
+## Getting Started
+
+Install dependencies from the repo root:
 
 ```bash
-pnpm dlx shadcn@latest init
+pnpm install
 ```
 
-## Adding components
-
-To add components to your app, run the following command at the root of your `web` app:
+Run all apps in development mode:
 
 ```bash
-pnpm dlx shadcn@latest add button -c apps/web
+pnpm dev
 ```
 
-This will place the ui components in the `packages/ui/src/components` directory.
+By default:
 
-## Tailwind
+- Web app: `http://localhost:3000`
+- API: `http://localhost:3001`
 
-Your `tailwind.config.ts` and `globals.css` are already set up to use the components from the `ui` package.
+## Common Commands (Root)
 
-## Using components
-
-To use the components in your app, import them from the `ui` package.
-
-```tsx
-import { Button } from "@workspace/ui/components/button"
+```bash
+pnpm dev       # Run dev tasks via Turbo
+pnpm build     # Build all workspaces
+pnpm lint      # Lint all workspaces
+pnpm format    # Format ts/tsx/md files with Prettier
 ```
+
+## App-Specific Commands
+
+Run commands for one workspace using filters:
+
+```bash
+# Web app
+pnpm --filter web dev
+pnpm --filter web build
+pnpm --filter web lint
+
+# API app
+pnpm --filter api dev
+pnpm --filter api build
+pnpm --filter api test
+pnpm --filter api test:e2e
+```
+
+Nest CLI is also available from root:
+
+```bash
+pnpm nest:api -- generate module example
+```
+
+## Notes
+
+- Husky is configured via the root `prepare` script.
+- Turborepo pipeline is configured in `turbo.json`.
+- This repository uses shared internal packages under `@workspace/*`.
